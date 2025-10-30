@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas Rápidas con Docker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mis Notas Rápidas</h1>
+
+        <!-- Contenedor para agregar notas -->
+        <div class="add-note">
+            <input type="text" id="noteInput" placeholder="Escribe tu nota aquí..." maxlength="255">
+            <button onclick="addNote()">Agregar Nota</button>
+        </div>
+        
+        <!-- Mensajes de estado/error -->
+        <p id="message" class="message"></p>
+
+        <h2>Notas Existentes</h2>
+        <!-- Contenedor donde se listarán las notas -->
+        <div id="notesList" class="notes-container">
+            <!-- Las notas se cargarán aquí dinámicamente -->
+            <p>Cargando notas...</p>
+        </div>
+    </div>
+
+    <!-- Script de lógica del frontend -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL
+  database:
+    image: postgres:13
+    container_name: notes_db
+    environment:
+      POSTGRES_DB: notesdb
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: contraseña123
+    ports:
+      # Puerto expuesto para conectar herramientas externas (opcional)
+      - "5432:5432" 
+    volumes:
+      # Persistencia de datos
+      - db_data:/var/lib/postgresql/data 
+      # Inicialización de la base de datos con la tabla 'notes'
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: always
+
+  # Backend API (Node.js/Express)
+  backend:
+    build: ./backend
+    container_name: notes_backend
+    ports:
+      # Puerto de la API
+      - "3000:3000"
+    environment:
+      # Variables de entorno para la conexión a la DB
+      DB_HOST: database # ¡Importante! Usamos el nombre del servicio de Docker Compose
+      DB_USER: usuario
+      DB_PASSWORD: contraseña123
+      DB_NAME: notesdb
+    depends_on:
+      - database # Asegura que la DB se inicie antes que el backend
+    restart: on-failure
+
+  # Frontend Web (Servido por Nginx)
+  frontend:
+    build: ./frontend
+    container_name: notes_frontend
+    ports:
+      # Puerto para acceder a la aplicación en http://localhost:8080
+      - "8080:80"
+    depends_on:
+      - backend # El frontend necesita que el backend esté disponible
+    restart: on-failure
+
+volumes:
+  db_data:

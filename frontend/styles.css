@@ -1,0 +1,132 @@
+/* Estilos generales para un diseño simple y responsive */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+
+h1, h2 {
+    color: #007bff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Sección de agregar nota */
+.add-note {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#noteInput {
+    flex-grow: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#noteInput:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.add-note button {
+    padding: 12px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.add-note button:hover {
+    background-color: #218838;
+}
+.add-note button:active {
+    transform: translateY(1px);
+}
+
+/* Lista de notas */
+.notes-container {
+    display: grid;
+    gap: 15px;
+}
+
+.note-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #e9ecef;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.note-content {
+    flex-grow: 1;
+    font-size: 16px;
+    word-break: break-word; /* Para manejar notas largas */
+}
+
+.note-delete-btn {
+    padding: 8px 12px;
+    margin-left: 15px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.note-delete-btn:hover {
+    background-color: #c82333;
+}
+
+.message {
+    text-align: center;
+    padding: 10px;
+    color: red;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+/* Media Query para hacerlo responsive */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 15px;
+    }
+    .add-note {
+        flex-direction: column;
+    }
+    .add-note button {
+        width: 100%;
+    }
+    .note-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .note-delete-btn {
+        margin-left: 0;
+        margin-top: 10px;
+        width: 100%;
+    }
+}
