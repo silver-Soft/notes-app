@@ -62,26 +62,52 @@ h1, h2 {
     transform: translateY(1px);
 }
 
-/* Lista de notas */
+/* Mensajes de estado/error */
+.message {
+    text-align: center;
+    padding: 10px;
+    color: red;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+/* ------------------ ESTILOS DE NOTAS ------------------ */
+
 .notes-container {
     display: grid;
     gap: 15px;
+    margin-bottom: 30px; /* Espacio para la paginación */
 }
 
 .note-item {
+    position: relative; /* Necesario para posicionar la fecha */
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px;
+    padding: 25px 15px 15px 15px; /* Más padding arriba para la fecha */
     background-color: #e9ecef;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
-.note-content {
+.note-content-wrapper {
     flex-grow: 1;
+    padding-right: 15px;
+}
+
+.note-date {
+    position: absolute;
+    top: 5px; /* Coloca la fecha en la esquina superior izquierda */
+    left: 10px;
+    font-size: 10px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.note-content {
     font-size: 16px;
-    word-break: break-word; /* Para manejar notas largas */
+    word-break: break-word;
+    margin: 0; /* Elimina margen de párrafo */
 }
 
 .note-delete-btn {
@@ -94,18 +120,48 @@ h1, h2 {
     cursor: pointer;
     font-size: 14px;
     transition: background-color 0.3s;
+    flex-shrink: 0; /* Evita que el botón se encoja */
 }
 
 .note-delete-btn:hover {
     background-color: #c82333;
 }
 
-.message {
-    text-align: center;
-    padding: 10px;
-    color: red;
+/* ------------------ ESTILOS DE PAGINACIÓN ------------------ */
+
+#pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    margin-top: 20px;
+}
+
+#pagination button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+#pagination button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+#pagination button:disabled {
+    background-color: #adb5bd;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-size: 16px;
     font-weight: bold;
-    min-height: 20px;
+    color: #495057;
 }
 
 /* Media Query para hacerlo responsive */
@@ -123,10 +179,15 @@ h1, h2 {
     .note-item {
         flex-direction: column;
         align-items: flex-start;
+        padding-top: 35px; /* Más espacio para la fecha en móviles */
     }
     .note-delete-btn {
         margin-left: 0;
         margin-top: 10px;
         width: 100%;
+    }
+    #pagination {
+        flex-direction: column;
+        gap: 8px;
     }
 }

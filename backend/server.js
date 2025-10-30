@@ -5,15 +5,43 @@ const db = require('./database'); // Importa las funciones de la DB
 const app = express();
 const PORT = 3000;
 
-// Configuración del Middleware 
+// Middleware
 app.use(cors()); // Permite peticiones desde el frontend (puerto 8080)
 app.use(express.json()); // Permite parsear el body de las peticiones como JSON
 
-// Endpoint GET: Obtener todas las notas
+// Constante para el límite por página
+const NOTES_PER_PAGE = 10;
+
+// Endpoint GET: Obtener todas las notas con paginación
 app.get('/notes', async (req, res) => {
   try {
-    const notes = await db.getNotes();
-    res.json(notes);
+    // 1. Obtener parámetros de paginación de la query
+    // Si no se especifica 'page', usamos la página 1 por defecto
+    const page = parseInt(req.query.page) || 1; 
+    
+    // El límite por página es fijo (10), pero lo pasamos por si queremos cambiarlo más tarde
+    const limit = NOTES_PER_PAGE; 
+    
+    // 2. Calcular el desplazamiento (offset)
+    const offset = (page - 1) * limit;
+
+    // 3. Obtener las notas paginadas y el conteo total
+    const [notes, totalNotes] = await Promise.all([
+        db.getNotes(limit, offset), // Notas para la página actual
+        db.countNotes()           // Conteo total para calcular el número de páginas
+    ]);
+
+    // 4. Calcular el número total de páginas
+    const totalPages = Math.ceil(totalNotes / limit);
+
+    // 5. Devolver la respuesta con los datos de paginación
+    res.json({
+        notes: notes,
+        currentPage: page,
+        totalPages: totalPages,
+        totalNotes: totalNotes
+    });
+
   } catch (error) {
     console.error('Error al obtener notas:', error);
     // 500: Internal Server Error
@@ -59,7 +87,7 @@ app.delete('/notes/:id', async (req, res) => {
   }
 });
 
-// Arranque del servidor
+// Inicio del servidor
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
