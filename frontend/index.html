@@ -9,32 +9,27 @@
 <body>
     <div class="container">
         <h1>Mis Notas Rápidas</h1>
-
         <!-- Contenedor para agregar notas -->
         <div class="add-note">
             <input type="text" id="noteInput" placeholder="Escribe tu nota aquí..." maxlength="255">
             <button onclick="addNote()">Agregar Nota</button>
         </div>
         
-        <!-- Mensajes de estado/error -->
+        <!-- Mensajes temporales de estado/error -->
         <p id="message" class="message"></p>
 
         <h2>Notas Existentes</h2>
         
         <!-- Contenedor donde se listarán las notas -->
-        <div id="notesList" class="notes-container">
-            <!-- Las notas se cargarán aquí dinámicamente -->
+        <div id="notesList" class="notes-container">            
             <p>Cargando notas...</p>
         </div>
 
-        <!-- Nuevo Contenedor para la Paginación -->
-        <div id="pagination" class="pagination-container">
-            <!-- Los botones de paginación se renderizarán aquí -->
+        <!-- Contenedor para la Paginación -->
+        <div id="pagination" class="pagination-container">            
         </div>
 
-    </div>
-
-    <!-- Script de lógica del frontend -->
+    </div>    
     <script src="app.js"></script>
 </body>
 </html>
