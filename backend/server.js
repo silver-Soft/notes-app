@@ -5,7 +5,7 @@ const db = require('./database'); // Importa las funciones de la DB
 const app = express();
 const PORT = 3000;
 
-// Middleware
+// Configuración del Middleware 
 app.use(cors()); // Permite peticiones desde el frontend (puerto 8080)
 app.use(express.json()); // Permite parsear el body de las peticiones como JSON
 
@@ -59,7 +59,7 @@ app.delete('/notes/:id', async (req, res) => {
   }
 });
 
-// Inicio del servidor
+// Arranque del servidor
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

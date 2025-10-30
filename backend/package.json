@@ -1,7 +1,7 @@
 {
 "name": "notes-app-backend",
 "version": "1.0.0",
-"description": "API REST para la aplicación de notas rápidas.",
+"description": "API REST para la práctica de notas rápidas.",
 "main": "server.js",
 "scripts": {
 "start": "node server.js"

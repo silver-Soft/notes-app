@@ -5,5 +5,5 @@ CREATE TABLE IF NOT EXISTS notes (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Opcional: Insertar una nota de ejemplo al iniciar la DB
+-- Nota de bienvenida inicial
 INSERT INTO notes (content) VALUES ('¡Bienvenido/a a tus notas rápidas!');

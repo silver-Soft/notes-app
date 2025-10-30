@@ -8,7 +8,7 @@ const noteInput = document.getElementById('noteInput');
 const messageElement = document.getElementById('message');
 
 /**
- * Muestra un mensaje temporal en la interfaz de usuario.
+ * Mensajes temporales para el usuario al eliminar o agregar notas.
  * @param {string} text - El texto del mensaje.
  * @param {boolean} isError - Si es un mensaje de error.
  */

@@ -1,6 +1,5 @@
 const { Pool } = require('pg');
 
-// Configuración de la conexión utilizando variables de entorno de Docker Compose
 const pool = new Pool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
@@ -9,14 +8,13 @@ const pool = new Pool({
   port: 5432 // Puerto por defecto de PostgreSQL
 });
 
-// Mensaje de conexión al inicio
+// Mensaje de conexión exitosa
 pool.on('connect', () => {
     console.log('Conectado exitosamente a la base de datos PostgreSQL.');
 });
 
-// Función para obtener todas las notas
+// Función para obtener todas las notas ordenadas por fecha de creación
 async function getNotes() {
-  // Ordena por fecha de creación descendente (las más nuevas primero)
   const result = await pool.query('SELECT * FROM notes ORDER BY created_at DESC');
   return result.rows;
 }
@@ -30,9 +28,8 @@ async function addNote(content) {
   return result.rows[0];
 }
 
-// Función para eliminar una nota
+// Función para eliminar una nota por su ID
 async function deleteNote(id) {
-  // Aseguramos que se elimine por ID
   await pool.query('DELETE FROM notes WHERE id = $1', [id]);
 }
 
